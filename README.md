@@ -1,6 +1,6 @@
 # sanity-plugin-wikimedia-image-search
 
-> This is a **Sanity Studio v5** plugin.
+> This is a **Sanity Studio v6 and v7** plugin.
 
 Search [Wikimedia Commons](https://commons.wikimedia.org/) for freely-licensed images and insert them directly into your Sanity Studio.
 
@@ -90,8 +90,9 @@ You can use this metadata to display proper attribution on your site.
 
 ## Requirements
 
-- Sanity Studio v5
-- React 19.2+
+- Sanity Studio v6 (6.27 or later) or v7
+- React 19.2.2+
+- Node.js 22.12+
 
 ## Develop & test
 
