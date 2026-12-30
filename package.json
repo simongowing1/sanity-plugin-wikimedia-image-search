@@ -12,7 +12,10 @@
   "sanityPlugin": {
     "verifyPackage": {
       "tsc": false,
-      "sanityV2Json": false
+      "sanityV2Json": false,
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
     }
   },
   "homepage": "https://github.com/simongowing1/sanity-plugin-wikimedia-image-search#readme",
@@ -26,16 +29,14 @@
   "license": "MIT",
   "author": "Simon Gowing",
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -58,8 +59,8 @@
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
-    "@sanity/pkg-utils": "^7.1.1",
-    "@sanity/plugin-kit": "^4.0.19",
+    "@sanity/pkg-utils": "^14.3.8",
+    "@sanity/plugin-kit": "^12.3.0",
     "@sanity/semantic-release-preset": "^6.0.0",
     "@types/jest": "^30.0.0",
     "@types/react": "^19.1.0",
@@ -77,20 +78,26 @@
     "lint-staged": "^16.4.0",
     "prettier": "^3.5.3",
     "prettier-plugin-packagejson": "^2.5.10",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "sanity": "^5.0.0",
-    "styled-components": "^6.1.16",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
     "ts-jest": "^29.4.6",
-    "typescript": "^5.8.2"
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "^19.2.0",
-    "sanity": "^5.0.0"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "packageManager": "npm@10.9.2",
-  "browserslist": "extends @sanity/browserslist-config"
+  "browserslist": "extends @sanity/browserslist-config",
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
+  }
 }
